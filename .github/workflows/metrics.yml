@@ -1,0 +1,23 @@
+name: Metrics
+on:
+  schedule:
+    - cron: "23 20 * * *" # 毎日 05:23 JST
+  workflow_dispatch:
+permissions:
+  contents: write # 生成した SVG をリポジトリへコミットするため
+
+jobs:
+  languages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          # repo スコープなしの個人アクセストークンを METRICS_TOKEN として登録しておく
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: metrics.plugin.languages.svg
+          base: ""
+          config_timezone: Asia/Tokyo
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
