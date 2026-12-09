@@ -1,7 +1,7 @@
 name: Metrics
 on:
   schedule:
-    - cron: "23 20 * * *" # 毎日 05:23 JST
+    - cron: "23 20 1 * *" # 毎月 2 日 05:23 JST
   workflow_dispatch:
 permissions:
   contents: write # 生成した SVG をリポジトリへコミットするため
