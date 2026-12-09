@@ -4,14 +4,18 @@ on:
     - cron: "47 21 * * *" # 毎日 06:47 JST
   workflow_dispatch:
 permissions:
-  contents: write # README の記事一覧を更新してコミットするため
+  contents: read # push は個人アクセストークンで行う
 
 jobs:
   update-readme-with-blog:
     runs-on: ubuntu-latest
     steps:
+      # master のルールセットをバイパスして push するため、GITHUB_TOKEN ではなく個人アクセストークンを使う
       - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
       - uses: gautamkrishnar/blog-post-workflow@v1
         with:
+          gh_token: ${{ secrets.METRICS_TOKEN }}
           feed_list: "https://blog.laplusdestiny.com/feed.xml"
           max_post_count: 5

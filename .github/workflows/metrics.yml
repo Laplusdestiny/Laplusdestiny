@@ -1,10 +1,10 @@
 name: Metrics
 on:
   schedule:
-    - cron: "23 20 * * *" # 毎日 05:23 JST
+    - cron: "23 20 1 * *" # 毎月 2 日 05:23 JST
   workflow_dispatch:
 permissions:
-  contents: write # 生成した SVG をリポジトリへコミットするため
+  contents: read # コミットは個人アクセストークンで行う
 
 jobs:
   languages:
@@ -12,8 +12,10 @@ jobs:
     steps:
       - uses: lowlighter/metrics@latest
         with:
-          # repo スコープなしの個人アクセストークンを METRICS_TOKEN として登録しておく
+          # public_repo スコープ付きの個人アクセストークン（classic）。
+          # master のルールセットをバイパスしてコミットするため、コミットにも同じトークンを使う
           token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.METRICS_TOKEN }}
           filename: metrics.plugin.languages.svg
           base: ""
           config_timezone: Asia/Tokyo
