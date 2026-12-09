@@ -1,0 +1,17 @@
+name: Latest blog posts
+on:
+  schedule:
+    - cron: "47 21 * * *" # 毎日 06:47 JST
+  workflow_dispatch:
+permissions:
+  contents: write # README の記事一覧を更新してコミットするため
+
+jobs:
+  update-readme-with-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://blog.laplusdestiny.com/feed.xml"
+          max_post_count: 5
